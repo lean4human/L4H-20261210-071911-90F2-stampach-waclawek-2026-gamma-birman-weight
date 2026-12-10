@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order ℓ = 1 is included. The exponent p = 2 is included, and p = 1 and order zero are excluded by the explicit hypotheses.",
+      "clause": "parameters",
+      "conclusion": "The target asks the conjectured expansion for each admissible pair, with the existential sequence in the scope of both parameters.",
+      "definitions": "The paper defines N as the positive integers and q as the Hölder conjugate. Lean uses natural numbers and the explicit lower bound 1 ≤ ℓ to recover that convention.",
+      "dependencies": "The parameter domains come from the usual Mathlib natural and real number types, the positive-order and strict real inequalities, and the paper notation in Section 2.1.",
+      "hypotheses": "The restrictions 1 ≤ ℓ and 1 < p are exactly the stated standing assumptions. The later index restriction ℓ ≤ n is retained in the concluding clause.",
+      "nonvacuity": "For instance ℓ = 1 and p = 2 satisfy both hypotheses, and for every admissible order the choice n = ℓ supplies an evaluation index.",
+      "quantifiers": "Section 2.1, equation (2.1), universally takes every positive integer order and every real p greater than one. The two universal binders preserve this range.",
+      "scope_and_credit": "Štampach and Waclawek give these standing assumptions on p. 3 of arXiv:2605.25238v1. Their original-weight conjecture is Remark 2.14 on p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = ℓ, m = 0 and the Gamma arguments are 1, ℓ + a, j + a and j + 1. All remain in the positive domain, including j = 0 and j = ℓ.",
+      "clause": "original-weight",
+      "conclusion": "gammaBirmanWeight is exactly the explicit second expression of Theorem 2.11. Multiplying the positive factors C and the first Gamma ratio before raising to p − 1 is equivalent to their separate real powers.",
+      "definitions": "The paper uses a = 1/q = 1 − 1/p and C = (a)_ℓ. The range product, Real.Gamma ratios, alternating sign, Nat.choose and both real exponents reproduce equation (2.11). The real difference m = n − ℓ is used in each Gamma argument.",
+      "dependencies": "The weight uses Mathlib Real.Gamma, Finset.range product and sum, Nat.choose, natural sign powers and real powers. Its source identity is the explicit formula in (2.11) derived from (2.10).",
+      "hypotheses": "Since p > 1, 0 < a < 1. Since n ≥ ℓ ≥ 1 and j ≥ 0, the Gamma arguments and every factor in C are strictly positive.",
+      "nonvacuity": "The Gamma function is finite and positive on positive real arguments. Consequently all quoted ratios are defined at every admissible index, and the product and finite sum have their ordinary mathematical meanings.",
+      "quantifiers": "The definitions apply to each fixed admissible pair and each natural index n ≥ ℓ. The product runs over j = 0 through ℓ − 1 and the sum over j = 0 through ℓ.",
+      "scope_and_credit": "The original Gamma parameter sequence is credited to Štampach and Waclawek in (2.10) and Theorem 2.11. Their later alternative sequence and weight are defined separately in (2.16)–(2.17).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean index zero denotes the paper coefficient A₁. Its positivity is required together with the positivity of every later coefficient. The paper constant term one is separately fixed in the equality clause.",
+      "clause": "positive-coefficients",
+      "conclusion": "The conjunct ∀ k, 0 < A k asserts precisely the positivity in Remark 2.14 for all paper indices starting at one. One sequence serves the entire admissible index set.",
+      "definitions": "The paper indexes coefficients by positive integers, so Lean at index k represents the coefficient with paper index k + 1. The real codomain admits precisely the real coefficients in the question.",
+      "dependencies": "The sequence representation uses Mathlib natural indexing and real strict order. The paper notation N and the starting index in (2.15) justify the shift by one.",
+      "hypotheses": "The sequence is chosen after the positive-order and p > 1 assumptions. The strict inequalities on all coefficients are part of the existential conclusion.",
+      "nonvacuity": "The coefficient conditions have an inhabited real sequence space, for example the constant-one sequence fulfills strict positivity. The series equality supplies the additional substantive constraint.",
+      "quantifiers": "For every pair (ℓ,p) the target first chooses one sequence A : ℕ → ℝ. Strict positivity holds for every natural index, and the later universal n is inside that same existential scope.",
+      "scope_and_credit": "Remark 2.14 explicitly requires positive coefficients and gives formulas for ℓ = 1 and p = 2. The general coefficient claim is attributed to the two paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes n = ℓ and all greater integers. The fixed constant one is retained by the subtraction, and the positive inverse-power summands begin at exponent one.",
+      "clause": "convergence-and-equality",
+      "conclusion": "Multiplying (2.15) by n^(ℓp)/C^p and subtracting one gives the HasSum right-hand side. Adding one and multiplying by C^p/n^(ℓp) recovers the displayed equality, with convergence preserved.",
+      "definitions": "With Lean A k representing paper A_{k+1}, the function A k / (n : ℝ) ^ (k + 1) is exactly the inverse-power series starting at paper index one. HasSum expresses convergence to the specified normalized value.",
+      "dependencies": "Mathlib HasSum on real-valued sequences supplies actual convergence, while the positivity of n and the rising factorial justifies the elementary algebra. The source is (2.15), whose leading term is prescribed.",
+      "hypotheses": "Since n ≥ ℓ ≥ 1 and 0 < a < 1, both n and C are strictly positive, hence n^(ℓp) and C^p are nonzero. This allows the normalization and its reversal.",
+      "nonvacuity": "At each admissible n the normalized right-hand side is a finite real number. The assertion that the infinite series has that sum imposes convergence in addition to matching the value.",
+      "quantifiers": "For the previously chosen sequence, every natural n with ℓ ≤ n must satisfy HasSum. The summand ranges over every natural k and there is one and the same sequence for all n.",
+      "scope_and_credit": "The exact convergent expansion is posed by Štampach and Waclawek in Remark 2.14. Equation (4.9) is an asymptotic Gamma-ratio expansion, and the stated special-case formulas cover only their indicated parameter ranges.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d4180c7efe69b85c1b5b5162f0ec601509d166a344e9d8e763399b9927abba1",
+  "repository": "lean4human/L4H-20261210-071911-90F2-stampach-waclawek-2026-gamma-birman-weight",
+  "reviewer_operation": "site-review-E5wOG4EwwMZ_zy0rFirlxj89nkRc0TVjOMSvYly8uiE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README includes the complete original statement, both displayed formulas, domain restrictions and source locator. Its four anchored clauses cover the universal parameters, original Gamma-defined weight, one strictly positive coefficient sequence and its convergence and equality at every admissible index. Section 2.1 and equations (2.10), (2.11), and (2.15) account for the definitions and quantifiers. The constant term is retained by normalization and the natural coefficient index shift preserves all positive indices. Equations (2.13) and (2.14) supply the special-case credits. The two decoded translations state identical mathematics.",
+  "source_digest": "5e0556b18003557cae071c51ecda8eccb23acf8fe0cc8674882577b098238216",
+  "target_id": "proposition"
+}
