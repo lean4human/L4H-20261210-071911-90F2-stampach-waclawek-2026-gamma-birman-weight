@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071911-90F2-stampach-waclawek-2026-gamma-birman-weight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\ell$ be a positive integer and $p>1$ a real number. Let $\\Gamma$ be the Euler Gamma function, set $a=1-1/p$ and $C=\\prod_{j=0}^{\\ell-1}(a+j)$, and define the original Birman weight for integers $n\\ge\\ell$ by\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\left[C\\frac{\\Gamma(n-\\ell+1)}{\\Gamma(n+a)}\\right]^{p-1}\n\\sum_{j=0}^{\\ell}(-1)^j\\binom{\\ell}{j}\n\\left[\\frac{\\Gamma(n-\\ell+j+a)}{\\Gamma(n-\\ell+j+1)}\\right]^{p-1}.\n$$\n\nFor every such pair $(\\ell,p)$, does there exist a single sequence of real coefficients $(A_k^{(\\ell,p)})_{k\\ge1}$ with $A_k^{(\\ell,p)}>0$ for every $k\\ge1$, such that for every integer $n\\ge\\ell$ the series below converges and the equality holds?\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\frac{C^p}{n^{\\ell p}}\n\\left(1+\\sum_{k=1}^{\\infty}\\frac{A_k^{(\\ell,p)}}{n^k}\\right).\n$$",
+          "title": "Štampach–Waclawek’s conjecture on positive series coefficients for the original Birman weight (Remark 2.14)",
+          "value": "The claim would express the normalized weight at every integer $n\\ge\\ell$ using one convergent series in $1/n$ with strictly positive coefficients beyond its prescribed constant term. Its finite truncations would provide explicit weights that successively improve the classical Birman weight."
+        },
+        "zh": {
+          "statement": "令 $\\ell$ 为正整数，$p>1$ 为实数，$\\Gamma$ 为欧拉 Gamma 函数。设 $a=1-1/p$，$C=\\prod_{j=0}^{\\ell-1}(a+j)$。对整数 $n\\ge\\ell$，原 Birman 权重定义如下。\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\left[C\\frac{\\Gamma(n-\\ell+1)}{\\Gamma(n+a)}\\right]^{p-1}\n\\sum_{j=0}^{\\ell}(-1)^j\\binom{\\ell}{j}\n\\left[\\frac{\\Gamma(n-\\ell+j+a)}{\\Gamma(n-\\ell+j+1)}\\right]^{p-1}.\n$$\n\n对每组这样的 $(\\ell,p)$，是否存在同一个实系数序列 $(A_k^{(\\ell,p)})_{k\\ge1}$，使得每个 $k\\ge1$ 都满足 $A_k^{(\\ell,p)}>0$，并且对每个整数 $n\\ge\\ell$，下式右侧的级数收敛且等式成立？\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\frac{C^p}{n^{\\ell p}}\n\\left(1+\\sum_{k=1}^{\\infty}\\frac{A_k^{(\\ell,p)}}{n^k}\\right).\n$$",
+          "title": "Štampach–Waclawek 原 Birman 权重展开系数严格正性猜想（注 2.14）",
+          "value": "猜想要求用同一个收敛的 $1/n$ 级数表示每个整数 $n\\ge\\ell$ 处的归一化权重。常数项固定，其余系数严格为正。逐项增加截断阶数可得到逐步改进经典 Birman 权重的显式权重。"
+        }
+      },
+      "source": {
+        "authors": [
+          "František Štampach",
+          "Jakub Waclawek"
+        ],
+        "locator": "Remark 2.14, equation (2.15), p. 8. Theorem 2.11 defines the weight in equation (2.11), p. 8, from the parameter sequence in equation (2.10), p. 7.",
+        "path": "README.md",
+        "prior_credit": "Štampach and Waclawek posed the general conjecture. Remark 2.14, p. 8, gives the coefficients for $\\ell=1$ and for $p=2$ using equations (2.13) and (2.14), respectively.",
+        "revision": "a02dd8f5bdfab506b8d7cf1fcb9dfcc0465ae1ae",
+        "sha256": "5e0556b18003557cae071c51ecda8eccb23acf8fe0cc8674882577b098238216"
+      },
+      "state": "preparing",
+      "target_digest": "6f0d17ecd10926c74b3d359213bffbd9956fd25ab5186bfdce08e3c6c6c2c90b"
+    }
+  }
 }
