@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\ell$ be a positive integer and $p>1$ a real number.",
+      "id": "parameters",
+      "lean_fragment": "∀ ℓ : ℕ, 1 ≤ ℓ → ∀ p : ℝ, 1 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Gamma$ be the Euler Gamma function, set $a=1-1/p$ and $C=\\prod_{j=0}^{\\ell-1}(a+j)$, and define the original Birman weight for integers $n\\ge\\ell$ by\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\left[C\\frac{\\Gamma(n-\\ell+1)}{\\Gamma(n+a)}\\right]^{p-1}\n\\sum_{j=0}^{\\ell}(-1)^j\\binom{\\ell}{j}\n\\left[\\frac{\\Gamma(n-\\ell+j+a)}{\\Gamma(n-\\ell+j+1)}\\right]^{p-1}.\n$$",
+      "id": "original-weight",
+      "lean_fragment": "noncomputable def gammaBirmanRisingFactorial (a : ℝ) (ℓ : ℕ) : ℝ :=\n  (Finset.range ℓ).prod (fun j => a + (j : ℝ))\n\n/-- The original Birman weight in Theorem 2.11, equation (2.11). -/\nnoncomputable def gammaBirmanWeight (ℓ : ℕ) (p : ℝ) (n : ℕ) : ℝ :=\n  let a : ℝ := 1 - 1 / p\n  let m : ℝ := (n : ℝ) - (ℓ : ℝ)\n  let prefactor :=\n    gammaBirmanRisingFactorial a ℓ * (Real.Gamma (m + 1) / Real.Gamma ((n : ℝ) + a))\n  prefactor ^ (p - 1) *\n    (Finset.range (ℓ + 1)).sum (fun j =>\n      (-1 : ℝ) ^ j * (Nat.choose ℓ j : ℝ) *\n        (Real.Gamma (m + (j : ℝ) + a) / Real.Gamma (m + (j : ℝ) + 1)) ^ (p - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such pair $(\\ell,p)$, does there exist a single sequence of real coefficients $(A_k^{(\\ell,p)})_{k\\ge1}$ with $A_k^{(\\ell,p)}>0$ for every $k\\ge1$",
+      "id": "positive-coefficients",
+      "lean_fragment": "∃ A : ℕ → ℝ, (∀ k, 0 < A k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that for every integer $n\\ge\\ell$ the series below converges and the equality holds?\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\frac{C^p}{n^{\\ell p}}\n\\left(1+\\sum_{k=1}^{\\infty}\\frac{A_k^{(\\ell,p)}}{n^k}\\right).\n$$",
+      "id": "convergence-and-equality",
+      "lean_fragment": "∀ n : ℕ, ℓ ≤ n →\n        HasSum (fun k => A k / (n : ℝ) ^ (k + 1))\n          ((n : ℝ) ^ ((ℓ : ℝ) * p) * gammaBirmanWeight ℓ p n /\n            (gammaBirmanRisingFactorial (1 - 1 / p) ℓ) ^ p - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a02dd8f5bdfab506b8d7cf1fcb9dfcc0465ae1ae",
+  "reading": {
+    "en": {
+      "contribution": "This formalization states the original Gamma-defined weight and the full positive-coefficient convergent expansion in Remark 2.14 using a single real sequence per admissible pair of parameters. HasSum records the normalized equality and convergence.",
+      "credit": "František Štampach and Jakub Waclawek, arXiv:2605.25238v1 (2026), Theorem 2.11 and Remark 2.14. They establish the cases ℓ = 1 and p = 2 through the formulas in (2.13) and (2.14).",
+      "motivation": "The leading term of the optimal weight is the classical p-Birman weight. A convergent inverse-power expansion with positive later coefficients would give increasingly strong explicit Hardy–Rellich–Birman weights through finite truncations.",
+      "statement": "Let $\\ell$ be a positive integer and $p>1$ a real number. Let $\\Gamma$ be the Euler Gamma function, set $a=1-1/p$ and $C=\\prod_{j=0}^{\\ell-1}(a+j)$, and define the original Birman weight for integers $n\\ge\\ell$ by\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\left[C\\frac{\\Gamma(n-\\ell+1)}{\\Gamma(n+a)}\\right]^{p-1}\n\\sum_{j=0}^{\\ell}(-1)^j\\binom{\\ell}{j}\n\\left[\\frac{\\Gamma(n-\\ell+j+a)}{\\Gamma(n-\\ell+j+1)}\\right]^{p-1}.\n$$\n\nFor every such pair $(\\ell,p)$, does there exist a single sequence of real coefficients $(A_k^{(\\ell,p)})_{k\\ge1}$ with $A_k^{(\\ell,p)}>0$ for every $k\\ge1$, such that for every integer $n\\ge\\ell$ the series below converges and the equality holds?\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\frac{C^p}{n^{\\ell p}}\n\\left(1+\\sum_{k=1}^{\\infty}\\frac{A_k^{(\\ell,p)}}{n^k}\\right).\n$$",
+      "title": "Štampach–Waclawek’s conjecture on positive series coefficients for the original Birman weight (Remark 2.14)"
+    },
+    "zh": {
+      "contribution": "形式化以定理 2.11 的 Gamma 函数公式定义原权重，并完整陈述注 2.14 的系数正性和收敛展开。每组参数共用一个实系数序列，以 HasSum 表达归一化后的收敛与等值。",
+      "credit": "原题由 František Štampach 和 Jakub Waclawek 在 arXiv:2605.25238v1（2026）第 8 页注 2.14 提出。作者利用式 (2.13) 和 (2.14) 给出 ℓ = 1 和 p = 2 的系数公式。",
+      "motivation": "最优权重的首项即经典 p-Birman 权重。若存在其余系数严格为正的收敛逆幂级数，逐次增加截断阶数即可得到逐步改进的显式 Hardy–Rellich–Birman 权重。",
+      "statement": "令 $\\ell$ 为正整数，$p>1$ 为实数，$\\Gamma$ 为欧拉 Gamma 函数。设 $a=1-1/p$，$C=\\prod_{j=0}^{\\ell-1}(a+j)$。对整数 $n\\ge\\ell$，原 Birman 权重定义如下。\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\left[C\\frac{\\Gamma(n-\\ell+1)}{\\Gamma(n+a)}\\right]^{p-1}\n\\sum_{j=0}^{\\ell}(-1)^j\\binom{\\ell}{j}\n\\left[\\frac{\\Gamma(n-\\ell+j+a)}{\\Gamma(n-\\ell+j+1)}\\right]^{p-1}.\n$$\n\n对每组这样的 $(\\ell,p)$，是否存在同一个实系数序列 $(A_k^{(\\ell,p)})_{k\\ge1}$，使得每个 $k\\ge1$ 都满足 $A_k^{(\\ell,p)}>0$，并且对每个整数 $n\\ge\\ell$，下式右侧的级数收敛且等式成立？\n\n$$\n\\rho_n^{(\\ell,p)}\n=\n\\frac{C^p}{n^{\\ell p}}\n\\left(1+\\sum_{k=1}^{\\infty}\\frac{A_k^{(\\ell,p)}}{n^k}\\right).\n$$",
+      "title": "Štampach–Waclawek 原 Birman 权重展开系数严格正性猜想（注 2.14）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071911-90F2-stampach-waclawek-2026-gamma-birman-weight",
+  "review_scope": {
+    "boundary_cases": "At n = ℓ the difference m is zero and every Gamma argument stays positive. The natural coefficient index zero is A₁, the constant coefficient remains fixed at one, and the special cases ℓ = 1 and p = 2 are included.",
+    "correspondence": {
+      "conclusion": "For each allowed pair, one sequence of strictly positive real coefficients supplies a convergent inverse-power series whose sum is n^(ℓp) times the weight divided by C^p minus one. That is precisely (2.15) after rearrangement.",
+      "correspondence": "The shift k ↦ k + 1 puts all positive paper coefficient indices in bijection with Lean naturals. The normalizing factors are strictly positive on the source domain, so HasSum and the paper equality with convergent series are equivalent.",
+      "definitions": "The target defines the rising factorial as the product over 0 ≤ j < ℓ, uses a = 1 − 1/p and the explicit Gamma-ratio finite sum with j from 0 through ℓ. These agree with the paper conventions and explicit weight formula.",
+      "hypotheses": "The paper convention ℓ ∈ N and real p > 1 becomes 1 ≤ ℓ and 1 < p. The evaluation range is every natural n ≥ ℓ, including equality.",
+      "reviewer": "site-review-E5wOG4EwwMZ_zy0rFirlxj89nkRc0TVjOMSvYly8uiE",
+      "scope": "The full original-weight claim is preserved. The paper gives the ℓ = 1 and p = 2 cases, and poses the general case as a conjecture. The archive relates a distinct alternative-weight conjecture 5.6(iii).",
+      "source_statement": "The exact conjecture is Remark 2.14, equation (2.15), p. 8, of arXiv:2605.25238v1. It concerns the original weight from Theorem 2.11, equation (2.11), and the Gamma parameter sequence (2.10)."
+    },
+    "dependencies": "The source uses the rising factorial, Euler Gamma function, binomial coefficients, real powers, and ordinary convergent series. Mathlib represents these through Finset, Real.Gamma, Nat.choose, powers and HasSum.",
+    "domains": "Order and evaluation index are natural numbers constrained as in Section 2.1 and Remark 2.14. The exponent and coefficients are real, and the Gamma arguments and real-power bases in the formula are positive where required.",
+    "nonvacuity": "The order and exponent domain is inhabited by ℓ = 1 and p = 2. Every admissible order has the evaluation index n = ℓ. Positivity and convergence remain genuine obligations across this domain.",
+    "preparer": "site-publication-a02dd8f5bdfab506b8d7cf1fcb9dfcc0465ae1ae",
+    "reviewer": "site-review-E5wOG4EwwMZ_zy0rFirlxj89nkRc0TVjOMSvYly8uiE",
+    "source_sha256": "5e0556b18003557cae071c51ecda8eccb23acf8fe0cc8674882577b098238216",
+    "target_digest": "6f0d17ecd10926c74b3d359213bffbd9956fd25ab5186bfdce08e3c6c6c2c90b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "František Štampach",
+      "Jakub Waclawek"
+    ],
+    "locator": "Remark 2.14, equation (2.15), p. 8. Theorem 2.11 defines the weight in equation (2.11), p. 8, from the parameter sequence in equation (2.10), p. 7.",
+    "path": "README.md",
+    "prior_credit": "Štampach and Waclawek posed the general conjecture. Remark 2.14, p. 8, gives the coefficients for $\\ell=1$ and for $p=2$ using equations (2.13) and (2.14), respectively.",
+    "revision": "a02dd8f5bdfab506b8d7cf1fcb9dfcc0465ae1ae",
+    "sha256": "5e0556b18003557cae071c51ecda8eccb23acf8fe0cc8674882577b098238216"
+  },
+  "source_digest": "5e0556b18003557cae071c51ecda8eccb23acf8fe0cc8674882577b098238216",
+  "sources": {
+    "README.md": {
+      "sha256": "5e0556b18003557cae071c51ecda8eccb23acf8fe0cc8674882577b098238216"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def gammaBirmanRisingFactorial (a : ℝ) (ℓ : ℕ) : ℝ :=\n  (Finset.range ℓ).prod (fun j => a + (j : ℝ))\n\n/-- The original Birman weight in Theorem 2.11, equation (2.11). -/\nnoncomputable def gammaBirmanWeight (ℓ : ℕ) (p : ℝ) (n : ℕ) : ℝ :=\n  let a : ℝ := 1 - 1 / p\n  let m : ℝ := (n : ℝ) - (ℓ : ℝ)\n  let prefactor :=\n    gammaBirmanRisingFactorial a ℓ * (Real.Gamma (m + 1) / Real.Gamma ((n : ℝ) + a))\n  prefactor ^ (p - 1) *\n    (Finset.range (ℓ + 1)).sum (fun j =>\n      (-1 : ℝ) ^ j * (Nat.choose ℓ j : ℝ) *\n        (Real.Gamma (m + (j : ℝ) + a) / Real.Gamma (m + (j : ℝ) + 1)) ^ (p - 1))\n\n/-- Remark 2.14, equation (2.15). The value at index k is the paper's coefficient A_{k+1}. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ℓ : ℕ, 1 ≤ ℓ → ∀ p : ℝ, 1 < p →\n    ∃ A : ℕ → ℝ, (∀ k, 0 < A k) ∧\n      ∀ n : ℕ, ℓ ≤ n →\n        HasSum (fun k => A k / (n : ℝ) ^ (k + 1))\n          ((n : ℝ) ^ ((ℓ : ℝ) * p) * gammaBirmanWeight ℓ p n /\n            (gammaBirmanRisingFactorial (1 - 1 / p) ℓ) ^ p - 1)\n",
+    "state": "preparing",
+    "target_digest": "6f0d17ecd10926c74b3d359213bffbd9956fd25ab5186bfdce08e3c6c6c2c90b"
+  },
+  "target_id": "proposition"
+}
